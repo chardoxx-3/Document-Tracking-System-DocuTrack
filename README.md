@@ -177,7 +177,12 @@ Capture a document image → Archive with metadata → Sync to Google Drive → 
 
 This project demonstrates practical skills in web development, document management, user authentication, MVC architecture, file handling, and reporting.
 
-## 📎 Notes
+## � System Preview
+
+### Login
+![Login](screenshots/login.png)
+
+## �📎 Notes
 
 * User registration requires admin approval.
 * Google Drive sync requires valid Drive API credentials.
