@@ -1,60 +1,184 @@
-# CodeIgniter 4 Framework
+# 🗂️ DocuTRACK — Document Tracking System
 
-## What is CodeIgniter?
+A web-based **Document Tracking System** built with **PHP**, **CodeIgniter 4**, and **MySQL**. DocuTRACK helps users archive letters and documents, attach metadata, sync generated PDFs to Google Drive, and manage approvals, reports, and analytics.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+## 🚀 Project Overview
 
-This repository holds the distributable version of the framework.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+DocuTRACK uses the **MVC architecture** from CodeIgniter 4 to provide a role-based document tracking experience.
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+Users can upload and archive letters, assign departments/services/tags, download document PDFs, and process payments. Administrators can approve user registrations, manage documents, generate reports, and monitor system analytics.
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+## 👥 User Roles
 
-## Important Change with index.php
+### 1. User
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+Users can:
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+* Register and log in.
+* Create and archive document letters.
+* Capture document images and convert them to PDF.
+* View document details, tags, and status.
+* Download archived documents as PDF.
+* Mark documents as reserved.
+* View personal profile and update details.
+* Submit payments and track payment status.
 
-**Please** read the user guide for a better explanation of how CI4 works!
+### 2. Administrator
 
-## Repository Management
+Administrators can:
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+* Approve or reject new users.
+* Manage all user accounts.
+* Review and manage archived documents.
+* Sync or resync documents with Google Drive.
+* Generate and view report data.
+* Access analytics and document statistics.
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+## 📌 Key Features
 
-## Contributing
+| **Feature** | **Description** |
+| --- | --- |
+| **Document Archiving** | Capture letters/documents and save metadata such as subject, sender/receiver, department, service, and tags. |
+| **Google Drive Sync** | Convert uploaded documents to PDF and upload them to Google Drive. |
+| **PDF Download** | Generate and download PDFs for archived documents. |
+| **User Registration** | Register users with email/password and require admin approval. |
+| **Admin Approval** | Only approved users can log in and access the dashboard. |
+| **Reports** | Generate report data filtered by date and letter type. |
+| **Analytics** | View document statistics and usage insights. |
+| **Tagging** | Tag documents for easier filtering and search. |
+| **Departments & Services** | Manage document departments and service categories. |
+| **Payments** | Record and manage payment transactions for document processing. |
+| **Role-based Access** | Separate admin and regular user capabilities. |
 
-We welcome contributions from the community.
+## 🏗️ System Architecture
 
-Please read the [*Contributing to CodeIgniter*](https://github.com/codeigniter4/CodeIgniter4/blob/develop/CONTRIBUTING.md) section in the development repository.
+The project follows **Model-View-Controller (MVC)**:
 
-## Server Requirements
+* **Controllers** – Handle requests and application logic.
+* **Models** – Manage database operations and business data.
+* **Views** – Render user interface pages.
+* **Routes** – Map URLs to controllers.
 
-PHP version 8.1 or higher is required, with the following extensions installed:
+Core controllers:
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+* `Auth` — Registration, login, logout.
+* `Dashboard` — Document dashboard and search/filter.
+* `Letters` — View, create, edit, delete, reserve, sync, and download documents.
+* `Payments` — Checkout and payment processing.
+* `Profile` — User profile and account updates.
+* `Admin` — User approval and reporting.
+* `Analytics` — Document statistics and filtered data.
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
-> - The end of life date for PHP 8.1 will be December 31, 2025.
+Core models:
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+* `UserModel`
+* `LetterModel`
+* `PaymentModel`
+* `ReportModel`
+* `TagModel`
+* `ServiceModel`
+* `DepartmentModel`
+* `LetterTagModel`
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+## 🗄️ Database
+
+Expected tables include:
+
+* `users`
+* `letters`
+* `payments`
+* `tags`
+* `letter_tags`
+* `departments`
+* `services`
+
+## 🔐 User Workflow
+
+* New users register and wait for admin approval.
+* Approved users can log in and archive documents.
+* Admins can manage users, documents, and generate reports.
+
+## 🛠️ Technologies Used
+
+* PHP
+* CodeIgniter 4
+* MySQL / MariaDB
+* HTML
+* CSS
+* JavaScript
+* Composer
+* TCPDF
+* Google Drive API
+
+## 💻 How to Install & Run
+
+### 1. Install Requirements
+
+Install:
+
+* PHP 8.1 or higher
+* Composer
+* MySQL / MariaDB
+* XAMPP, WAMP, or another local PHP environment
+
+### 2. Clone the Repository
+
+```bash
+git clone https://github.com/chardoxx-3/Document-Tracking-System-DocuTrack.git
+cd Document-Tracking-System-DocuTrack
+```
+
+### 3. Install Dependencies
+
+```bash
+composer install
+```
+
+### 4. Configure Environment
+
+Copy the example environment file:
+
+```bash
+copy env .env
+```
+
+Update `.env` with your database settings:
+
+```env
+database.default.hostname = localhost
+database.default.database = docutrack
+database.default.username = root
+database.default.password = 
+database.default.DBDriver = MySQLi
+database.default.port = 3306
+```
+
+### 5. Create the Database
+
+Create a database and import the schema if provided.
+
+### 6. Run the Server
+
+```bash
+php spark serve
+```
+
+Open:
+
+```text
+http://localhost:8080
+```
+
+## 🔄 Document Workflow
+
+Capture a document image → Archive with metadata → Sync to Google Drive → Download PDF → Manage reports.
+
+## 🎯 Project Purpose
+
+This project demonstrates practical skills in web development, document management, user authentication, MVC architecture, file handling, and reporting.
+
+## 📎 Notes
+
+* User registration requires admin approval.
+* Google Drive sync requires valid Drive API credentials.
+* The application uses `public/` as the webroot for deployment.
