@@ -1,0 +1,27 @@
+# Ignore environment files
+.env
+
+# Ignore vendor libraries installed by Composer
+/vendor/
+
+# Ignore writable temporary files and cache
+/writable/
+
+# Ignore user/editor files
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*.tmp
+*.log
+*.cache
+.DS_Store
+Thumbs.db
+
+# Ignore OS metadata
+ehthumbs.db
+Icon?
+
+# Ignore npm packages and build artifacts
+node_modules/
+/dist/
